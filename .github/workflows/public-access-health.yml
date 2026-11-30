@@ -2,6 +2,13 @@ name: Public access health check
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - availability.json
+      - nz-availability.json
+      - scripts/check-public-access.sh
+      - .github/workflows/public-access-health.yml
   schedule:
     - cron: '0 18 * * *'
 
@@ -11,8 +18,28 @@ permissions:
 jobs:
   check-public-booking-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Check live availability and pricing
-        run: bash scripts/check-public-access.sh
+        run: |
+          for attempt in {1..8}; do
+            if timeout 30s bash scripts/check-public-access.sh; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 8 ]; then
+              echo "Waiting for the production deployment before retrying."
+              sleep 15
+            fi
+          done
+          exit 1
+      - name: Publish verification summary
+        if: always()
+        run: |
+          {
+            echo '### Public availability verification'
+            echo "- Result: ${{ job.status }}"
+            echo "- Revision: $GITHUB_SHA"
+            echo "- Checked at (UTC): $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo '- Feeds: availability.json and nz-availability.json'
+          } >> "$GITHUB_STEP_SUMMARY"
