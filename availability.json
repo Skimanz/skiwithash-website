@@ -48,8 +48,11 @@
     "2026-12-15": {
       "status": "booked"
     },
+    "2026-12-17": {
+      "status": "pending"
+    },
     "2026-12-18": {
-      "status": "unavailable"
+      "status": "pending"
     },
     "2026-12-19": {
       "status": "unavailable"
