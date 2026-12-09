@@ -1,7 +1,7 @@
 {
   "seasonStart": "2026-12-01",
   "seasonEnd": "2027-03-31",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "days": {
     "2026-12-01": {
       "status": "unavailable"
@@ -61,16 +61,16 @@
       "status": "unavailable"
     },
     "2026-12-26": {
-      "status": "pending"
+      "status": "booked"
     },
     "2026-12-27": {
-      "status": "pending"
+      "status": "booked"
     },
     "2026-12-28": {
-      "status": "pending"
+      "status": "booked"
     },
     "2026-12-29": {
-      "status": "pending"
+      "status": "booked"
     },
     "2026-12-30": {
       "status": "booked"
