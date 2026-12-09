@@ -118,10 +118,10 @@
       "status": "booked"
     },
     "2027-01-15": {
-      "status": "unavailable"
+      "status": "booked"
     },
     "2027-01-16": {
-      "status": "unavailable"
+      "status": "booked"
     },
     "2027-01-22": {
       "status": "unavailable"
