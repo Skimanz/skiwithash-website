@@ -1,7 +1,7 @@
 {
   "seasonStart": "2026-12-01",
   "seasonEnd": "2027-03-31",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "days": {
     "2026-12-01": {
       "status": "unavailable"
@@ -151,7 +151,7 @@
       "status": "unavailable"
     },
     "2027-02-02": {
-      "status": "unavailable"
+      "status": "pending"
     },
     "2027-02-03": {
       "status": "unavailable"
