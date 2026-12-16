@@ -27,7 +27,7 @@ grep -q 'Ski availability' "$task_tmp_dir/availability.html"
 grep -q 'New Zealand' "$task_tmp_dir/availability.html"
 
 fetch --output "$task_tmp_dir/japan.html" "$site_url/japan"
-grep -q 'Regular ¥95,000' "$task_tmp_dir/japan.html"
+grep -q 'Regular ¥100,000' "$task_tmp_dir/japan.html"
 grep -q 'Peak ¥120,000' "$task_tmp_dir/japan.html"
 
 echo "Public Japan and New Zealand availability and pricing checks passed for $site_url."
