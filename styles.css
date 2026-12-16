@@ -1548,9 +1548,28 @@ select:focus-visible {
   background-size: 24px;
 }
 
+.home-guest-review {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  padding: .15rem 0 .15rem 1rem;
+  border-inline-start: 2px solid var(--gold);
+  color: #fff;
+}
+
+.home-guest-review blockquote {
+  font: 500 1.25rem/1.35 "Cormorant Garamond", Georgia, serif;
+}
+
+.home-guest-review figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  align-items: baseline;
+  margin-top: .6rem;
+  font-size: .8rem;
+}
+
 .home-google-review {
-  align-self: flex-start;
-  margin-top: 1rem;
   color: #fff;
   font-size: .85rem;
   line-height: 1.5;
