@@ -120,3 +120,12 @@ body:has(dialog[open]){overflow:hidden}
   border-color: #0d5b87;
   color: #fff;
 }
+
+/* Keep availability buttons close to their label and icon. */
+.jp-contact-actions button.button.availability-open {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  padding-inline: 16px;
+}
