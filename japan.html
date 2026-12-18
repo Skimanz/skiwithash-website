@@ -230,23 +230,20 @@
 <h2 id="japan-enquiry-title">Booking enquiry</h2>
 <p id="availability-selection"></p>
 <p class="enquiry-terms"><button type="button" class="terms-link" data-open-terms>Terms &amp; conditions</button></p>
-<label>Name *<input name="name" required autocomplete="name"></label>
+<label>Lead guest name *<input name="name" required autocomplete="name" maxlength="200"></label>
 <label>Email address *<input type="email" name="email" required autocomplete="email"></label>
+<label>Mobile / WhatsApp (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Include country code, e.g. +64"></label>
 <label>Preferred dates *<input name="dates" required placeholder="e.g. 6–13 February 2027"></label>
 <label>Lesson / experience *<select name="product" required><option value="" selected disabled>Select a lesson</option><option>Niseko Private — 7 Hours</option><option>Niseko Private — 6 Hours</option><option>Niseko Half-Day Private — 3 Hours</option><option>Niseko Twilight Private — 2 Hours</option><option>Rusutsu/Kiroro Day Trip — 8 Hours</option><option>Sapporo Kokusai/Teine Day Trip — 10 Hours</option><option>Different lessons on different days / please advise</option></select></label>
 <label>Number of skiers *<input type="number" name="skiers" min="1" max="20" required inputmode="numeric"></label>
 <label>Ability level *
-<select name="ability" required>
-<option value="" selected disabled>Select level</option>
-<option>First time / Beginner</option>
-<option>Intermediate</option>
-<option>Advanced / Expert</option>
-<option>Instructor / Race training</option>
-<option>Mixed group</option>
-</select>
+<select name="ability" required><option value="" selected disabled>Select level</option><option>First time skiing</option><option>Beginner — learning to turn</option><option>Green — comfortable on beginner slopes</option><option>Red — comfortable on intermediate slopes</option><option>Black — confident on advanced terrain</option><option>Advanced — powder and varied terrain</option><option>Mixed ability group</option><option>Instructor / race training</option></select>
 </label>
+<label class="full-width">Guest names and ages (optional)<input name="guest_details" maxlength="1500" placeholder="e.g. Sam (adult), Emma (10)"></label>
+<label>Preferred start time (optional)<input type="time" name="start_time"></label>
+<label>Preferred resort / meeting point (optional)<input name="meeting_point" maxlength="500" placeholder="If known"></label>
 <label>Where are you staying?<input name="staying" placeholder="e.g. Hirafu, Niseko Village, Kutchan"></label>
-<label>Further information…<span class="field-hint">For example: preferred resort, children’s ages, ability levels or what you’d like to work on.</span><textarea name="message"></textarea></label>
+<label>Special requests &amp; additional information<span class="field-hint">For example: lift passes, equipment, group ability differences or what you’d like to work on.</span><textarea name="message" maxlength="10000"></textarea></label>
 <div class="jp-contact-actions enquiry-send-actions"><button class="button" type="submit" name="channel" value="email"><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></button><button class="button" type="submit" name="channel" value="whatsapp"><span class="contact-button-icon contact-whatsapp-icon" aria-hidden="true"></span><span>WhatsApp</span></button></div>
 </form>
 </div>
@@ -277,6 +274,6 @@
 
 })();
 </script>
-<script src="booking-enquiry.js?v=20261023-3" defer></script>
+<script src="booking-enquiry.js?v=20261219-guest-details" defer></script>
 </body>
 </html>

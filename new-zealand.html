@@ -129,14 +129,18 @@
 <input type="hidden" name="destination" value="New Zealand"><input type="hidden" name="availability_note"><input type="hidden" name="form_id" value="nz-booking-enquiry"><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <h2 id="nz-enquiry-title">Booking enquiry</h2>
 <p id="nz-availability-selection"></p>
-<label>Name *<input name="name" required autocomplete="name"></label>
+<label>Lead guest name *<input name="name" required autocomplete="name" maxlength="200"></label>
 <label>Email address *<input type="email" name="email" required autocomplete="email"></label>
+<label>Mobile / WhatsApp (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Include country code, e.g. +64"></label>
 <label>Preferred dates *<input name="dates" required placeholder="e.g. 14–18 July 2027"></label>
 <label>Lesson / experience *<select name="product" required><option value="" selected disabled>Select an experience</option><option>Premium Private Experience</option><option>Performance Private</option><option>Premium Family Private</option><option>Full Day Private Lesson</option><option>Half Day Private Lesson</option><option>Different lessons on different days / please advise</option></select></label>
 <label>Number of skiers *<input type="number" name="skiers" min="1" max="20" required inputmode="numeric"></label>
-<label>Ability level *<select name="ability" required><option value="" selected disabled>Select level</option><option>First time / Beginner</option><option>Intermediate</option><option>Advanced / Expert</option><option>Instructor / Race training</option><option>Mixed group</option></select></label>
+<label>Ability level *<select name="ability" required><option value="" selected disabled>Select level</option><option>First time skiing</option><option>Beginner — learning to turn</option><option>Green — comfortable on beginner slopes</option><option>Red — comfortable on intermediate slopes</option><option>Black — confident on advanced terrain</option><option>Advanced — powder and varied terrain</option><option>Mixed ability group</option><option>Instructor / race training</option></select></label>
+<label class="full-width">Guest names and ages (optional)<input name="guest_details" maxlength="1500" placeholder="e.g. Sam (adult), Emma (10)"></label>
+<label>Preferred start time (optional)<input type="time" name="start_time"></label>
+<label>Preferred resort / meeting point (optional)<input name="meeting_point" maxlength="500" placeholder="If known"></label>
 <label>Where are you staying?<input name="staying" placeholder="e.g. Queenstown"></label>
-<label>Further information…<span class="field-hint">For example: preferred mountain, children’s ages, ability levels or what you’d like to work on.</span><textarea name="message"></textarea></label>
+<label>Special requests &amp; additional information<span class="field-hint">For example: lift passes, equipment, group ability differences or what you’d like to work on.</span><textarea name="message" maxlength="10000"></textarea></label>
 <div class="jp-contact-actions enquiry-send-actions"><button class="button" type="submit" name="channel" value="email"><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></button><button class="button" type="submit" name="channel" value="whatsapp"><span class="contact-button-icon contact-whatsapp-icon" aria-hidden="true"></span><span>WhatsApp</span></button></div>
 </form>
 </div>
@@ -146,6 +150,6 @@
 <script src="menu.js"></script>
 <script src="availability-core.js?v=20261219-date-picker" defer></script>
 <script src="nz-availability.js?v=20261219-nz-picker" defer></script>
-<script src="booking-enquiry.js?v=20261023-3" defer></script>
+<script src="booking-enquiry.js?v=20261219-guest-details" defer></script>
 </body>
 </html>

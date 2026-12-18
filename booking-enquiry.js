@@ -163,7 +163,7 @@ document.querySelectorAll('[data-booking-enquiry]').forEach(form => {
     window.trackSkiEnquiry?.('whatsapp_click', form);
     const data = new FormData(form);
     const lines = ["Hi Ash, I'd like to enquire about skiing.", ''];
-    for (const [key, label] of [['name','Name'],['email','Email'],['destination','Destination'],['dates','Preferred dates'],['product','Lesson / experience'],['skiers','Number of skiers'],['ability','Ability'],['staying','Staying'],['message','Further information'],['availability_note','Availability']]) {
+    for (const [key, label] of [['name','Lead guest name'],['email','Email'],['phone','Mobile / WhatsApp'],['destination','Destination'],['dates','Preferred dates'],['product','Lesson / experience'],['skiers','Number of skiers'],['ability','Ability'],['guest_details','Guest names and ages'],['start_time','Preferred start time'],['meeting_point','Preferred resort / meeting point'],['staying','Staying'],['message','Special requests & additional information'],['availability_note','Availability']]) {
       const value = String(data.get(key) || '').trim();
       if (value) lines.push(label + ': ' + value);
     }

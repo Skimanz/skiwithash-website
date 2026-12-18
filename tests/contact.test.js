@@ -65,3 +65,27 @@ test('Diamond field limits, optional contact dates/message and method/content ty
   assert.equal(result.status,200);
  } finally {globalThis.fetch=original;}
 });
+
+test('new enquiry details and ability are stored and included in the email for all forms',async()=>{
+ const original=globalThis.fetch;
+ try {
+  let delivered;
+  globalThis.fetch=async(url,options)=>{
+   if(url.includes('siteverify'))return Response.json({success:true,action:'contact',hostname:'diamondexp.nz'});
+   delivered=JSON.parse(options.body);
+   return Response.json({id:'receipt'});
+  };
+  const details={phone:'+64 21 000 000',guest_details:'Example guest (10)',start_time:'10:00',meeting_point:'Resort base',ability:'Green — comfortable on beginner slopes'};
+  for(const [form_id,destination] of [['japan-whatsapp-enquiry','Japan'],['nz-booking-enquiry','New Zealand'],['contact-booking-enquiry','Not sure yet']]){
+   const response=await onRequestPost({request:request({...details,form_id,destination}),env});
+   assert.equal(response.status,200);
+   const stored=saved.at(-1)[10];
+   for(const value of [details.phone,details.guest_details,details.start_time,details.meeting_point,'Automated test']){
+    assert.ok(stored.includes(value));
+    assert.ok(delivered.text.includes(value));
+   }
+  }
+  assert.equal((await onRequestPost({request:request({start_time:'25:00'}),env})).status,400);
+  assert.equal((await onRequestPost({request:request({guest_details:'x'.repeat(1501)}),env})).status,400);
+ } finally {globalThis.fetch=original;}
+});
