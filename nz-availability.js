@@ -28,6 +28,7 @@
   const summary = root.querySelector('[data-selection-summary]');
   const selected = new Set();
   const label = calendar.labelDate;
+  const today = calendar.todayIn('Pacific/Auckland');
   let data, month;
 
   function updateSelection() {
@@ -38,15 +39,13 @@
 
   nextStep.addEventListener('click', () => {
     const keys = [...selected].sort();
-    if (!keys.length) return;
-    form.elements.dates.value = keys.map(label).join('; ');
-    const pending = keys.filter(key => data.days[key]?.status === 'pending');
-    const note = pending.length ? 'Backup request: ' + pending.map(label).join('; ') : '';
-    form.dataset.availabilityContext = note;
-    document.getElementById('nz-availability-selection').textContent = note;
+    if (!keys.length && data) return;
+    if (keys.length) form.elements.dates.value = keys.map(label).join('; ');
+    form.dataset.availabilityContext = '';
+    document.getElementById('nz-availability-selection').textContent = '';
     root.close();
     enquiry.showModal();
-    form.elements.name.focus();
+    (keys.length ? form.elements.name : form.elements.dates).focus();
   });
 
   form.elements.dates.addEventListener('input', () => {
@@ -55,7 +54,7 @@
   });
 
   function draw() {
-    calendar.renderMonth({data, month, grid, monthLabel, previous, next, labels:{available:'Available',pending:'On Hold',booked:'Booked',unavailable:'Unavailable'}, selected, pastLabel:'Season closed', onSelect:(key, button) => {
+    calendar.renderMonth({data, month, grid, monthLabel, previous, next, labels:{available:'Choose'}, dateSelectionOnly:true, selected, minimumDate:today, pastLabel:'Past / closed', onSelect:(key, button) => {
       if (selected.has(key)) selected.delete(key); else selected.add(key);
       button.setAttribute('aria-pressed', String(selected.has(key)));
       button.classList.toggle('selected', selected.has(key));
@@ -73,16 +72,17 @@
   calendar.fetchData('nz-availability.json')
     .then(value => {
       data = value;
-      month = data.seasonStart.slice(0,7);
+      month = today < data.seasonStart ? data.seasonStart.slice(0,7) : today > data.seasonEnd ? data.seasonEnd.slice(0,7) : today.slice(0,7);
       draw();
-      notice.textContent = `New Zealand time · 14 June–10 October 2027 · Updated ${label(value.updatedAt)}`;
+      notice.textContent = 'Dates are in New Zealand local time.';
     })
     .catch(error => {
       console.error('NZ availability calendar load failed', error);
       grid.replaceChildren();
       previous.disabled = true;
       next.disabled = true;
-      monthLabel.textContent = 'Please check with Ash';
-      notice.textContent = 'The calendar could not be loaded. Please enquire directly to check your dates.';
+      monthLabel.textContent = 'Choose dates in the enquiry form';
+      notice.textContent = 'The date picker could not be loaded. Continue to enter your preferred dates manually.';
+      nextStep.disabled = false;
     });
 })();

@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261023-success">
-<link rel="stylesheet" href="availability.css?v=20261024-focus">
+<link rel="stylesheet" href="availability.css?v=20261219-nz-picker">
   <script src="enquiry-tracking.js?v=20261023-1" defer></script>
 </head>
 <body class="nz-page">
@@ -112,15 +112,14 @@
 </section>
 <dialog class="availability-modal" id="nz-availability" aria-labelledby="nz-availability-title">
 <button class="availability-close" type="button" data-close-nz-availability aria-label="Close availability">×</button>
-<h2 id="nz-availability-title" tabindex="-1">New Zealand availability</h2>
+<h2 id="nz-availability-title" tabindex="-1">Check availability</h2>
 <div class="availability-calendar">
-<div class="availability-navigation"><button type="button" data-previous disabled aria-label="Previous month">Previous</button><h3 data-month aria-live="polite">Loading availability…</h3><button type="button" data-next disabled aria-label="Next month">Next</button></div>
+<div class="availability-navigation"><button type="button" data-previous disabled aria-label="Previous month">Previous</button><h3 data-month aria-live="polite">Loading dates…</h3><button type="button" data-next disabled aria-label="Next month">Next</button></div>
 <div class="availability-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
 <div class="availability-grid" data-calendar aria-label="New Zealand lesson dates"></div>
-<div class="availability-legend"><span><i class="availability-key" aria-hidden="true"></i>Available</span><span><i class="availability-key pending" aria-hidden="true"></i>On Hold</span><span><i class="availability-key unavailable" aria-hidden="true"></i>Unavailable</span></div>
-<p class="availability-intro">Select one or more dates between 14 June and 10 October 2027.</p>
+<p class="availability-intro">Select one or more dates to enquire. If Ash is already booked, he can help you explore other options. All lessons are booked through NZSki and are subject to confirmation.</p>
 <p data-selection-summary aria-live="polite">No dates selected</p><button type="button" class="button" data-continue-dates disabled>Continue</button>
-<p class="availability-notice" data-calendar-notice role="status">Checking dates. You can also <a href="https://wa.me/6421754626">message Ash</a>.</p>
+<p class="availability-notice" data-calendar-notice role="status">Loading dates. You can also <a href="https://wa.me/6421754626">message Ash</a>.</p>
 </div>
 </dialog>
 <dialog class="jp-modal" id="nz-enquiry-modal" aria-labelledby="nz-enquiry-title">
@@ -145,8 +144,8 @@
 </main>
 <footer class="home-footer"><a class="brand brand-ski" href="index.html"><span>Skiwith<em>Ash</em></span></a><span>Private Instruction · Ski Instructor Training · Race Coaching · Guiding · © 2026 Ash Johns Ski</span><span class="footer-meta"><a class="footer-social whatsapp-link" href="https://wa.me/6421754626" target="_blank" rel="noopener" aria-label="Chat with Ash on WhatsApp"><span class="visually-hidden">WhatsApp</span></a><a class="footer-social email-link" href="mailto:skiwithash@gmail.com?subject=DiamondExp%20Website%20Enquiry" aria-label="Email Ash Johns Ski"><span class="visually-hidden">Email Ash</span></a><a class="footer-social facebook-link" href="https://www.facebook.com/ash.johns.5" target="_blank" rel="noopener" aria-label="Ash Johns Ski on Facebook"><span class="visually-hidden">Facebook</span></a><a class="footer-social instagram-link" href="https://www.instagram.com/skimanz/" target="_blank" rel="noopener" aria-label="Ash Johns Ski on Instagram"><span class="visually-hidden">Instagram</span></a></span></footer>
 <script src="menu.js"></script>
-<script src="availability-core.js?v=20261121-1" defer></script>
-<script src="nz-availability.js?v=20261127-on-hold" defer></script>
+<script src="availability-core.js?v=20261219-date-picker" defer></script>
+<script src="nz-availability.js?v=20261219-nz-picker" defer></script>
 <script src="booking-enquiry.js?v=20261023-3" defer></script>
 </body>
 </html>
