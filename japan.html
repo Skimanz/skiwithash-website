@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261219-saga">
-<link rel="stylesheet" href="availability.css?v=20261102-booked">
+<link rel="stylesheet" href="availability.css?v=20261219-date-picker">
   <script src="enquiry-tracking.js?v=20261023-1" defer></script>
 </head>
 <body class="japan-page">
@@ -62,7 +62,7 @@
 <p>Private instruction, coaching and guiding—with the flexibility to find the snow, terrain and experience that suit you.</p>
 <div class="jp-contact-actions jp-hero-actions">
 
-<button class="button availability-open" type="button" data-open-availability><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></svg><span>Check availability</span></button>
+<button class="button availability-open" type="button" data-open-availability><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></svg><span>Choose dates</span></button>
 </div>
 <div class="japan-saga-partner">
   <span>Powered by</span>
@@ -193,23 +193,22 @@
 </div>
 <div class="jp-contact-actions">
 
-<button class="button availability-open" type="button" data-open-availability><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></svg><span>Check availability</span></button>
+<button class="button availability-open" type="button" data-open-availability><svg class="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></svg><span>Choose dates</span></button>
 </div>
 </section>
 </div>
 </section>
 <dialog class="availability-modal" id="availability" aria-labelledby="availability-title">
-<button class="availability-close" type="button" data-close-availability aria-label="Close availability">×</button>
-<h2 id="availability-title" tabindex="-1">Availability</h2>
+<button class="availability-close" type="button" data-close-availability aria-label="Close date picker">×</button>
+<h2 id="availability-title" tabindex="-1">Choose your dates</h2>
 <div class="availability-calendar">
-<div class="availability-navigation"><button type="button" data-previous disabled aria-label="Previous month">Previous</button><h3 data-month aria-live="polite">Loading availability…</h3><button type="button" data-next disabled aria-label="Next month">Next</button></div>
+<div class="availability-navigation"><button type="button" data-previous disabled aria-label="Previous month">Previous</button><h3 data-month aria-live="polite">Loading dates…</h3><button type="button" data-next disabled aria-label="Next month">Next</button></div>
 <div class="availability-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
 <div class="availability-grid" data-calendar aria-label="Lesson dates"></div>
-<div class="availability-legend"><span><i class="availability-key" aria-hidden="true"></i>Enquire — accepting enquiries</span><span><i class="availability-key pending" aria-hidden="true"></i>On Hold — backup enquiries welcome</span><span><i class="availability-key booked" aria-hidden="true"></i>Booked — confirmed</span><span><i class="availability-key unavailable" aria-hidden="true"></i>Unavailable — not accepting enquiries</span></div>
-<p class="availability-intro">Select one or more dates to enquire. All dates are subject to Ash’s confirmation; an enquiry is not a confirmed booking. You can send a backup enquiry for dates marked On Hold.</p>
+<p class="availability-intro">Select one or more dates for your enquiry. If Ash is already booked, he can help arrange another instructor. All bookings are subject to confirmation.</p>
 <p data-selection-summary aria-live="polite">No dates selected</p><button type="button" class="button" data-continue-dates disabled>Continue</button>
-<p class="availability-notice" data-calendar-notice role="status">Checking dates. You can also <a href="https://wa.me/6421754626">message Ash</a>.</p>
-<noscript><p>Please enable JavaScript to see the calendar, or message Ash to check your dates.</p></noscript>
+<p class="availability-notice" data-calendar-notice role="status">Loading dates. You can also <a href="https://wa.me/6421754626">message Ash</a>.</p>
+<noscript><p>Please enable JavaScript to choose dates, or message Ash to check your dates.</p></noscript>
 </div>
 </dialog>
 <dialog class="terms-modal" id="booking-terms" aria-labelledby="booking-terms-title">
@@ -255,8 +254,8 @@
 </main>
 <footer class="home-footer"><a class="brand brand-ski" href="index.html"><span>Skiwith<em>Ash</em></span></a><span>Private Instruction · Ski Instructor Training · Race Coaching · Guiding · © 2026 Ash Johns Ski</span><span class="footer-meta"><a class="footer-social whatsapp-link" href="https://wa.me/6421754626" target="_blank" rel="noopener" aria-label="Chat with Ash on WhatsApp"><span class="visually-hidden">WhatsApp</span></a><a class="footer-social email-link" href="mailto:skiwithash@gmail.com?subject=DiamondExp%20Website%20Enquiry" aria-label="Email Ash Johns Ski"><span class="visually-hidden">Email Ash</span></a><a class="footer-social facebook-link" href="https://www.facebook.com/ash.johns.5" target="_blank" rel="noopener" aria-label="Ash Johns Ski on Facebook"><span class="visually-hidden">Facebook</span></a><a class="footer-social instagram-link" href="https://www.instagram.com/skimanz/" target="_blank" rel="noopener" aria-label="Ash Johns Ski on Instagram"><span class="visually-hidden">Instagram</span></a></span></footer>
 <script src="menu.js"></script>
-<script src="availability-core.js?v=20261121-1" defer></script>
-<script src="availability.js?v=20261127-on-hold" defer></script>
+<script src="availability-core.js?v=20261219-date-picker" defer></script>
+<script src="availability.js?v=20261219-date-picker" defer></script>
 <script src="terms.js?v=20261119-1" defer></script>
 <script>
 (function () {

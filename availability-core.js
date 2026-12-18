@@ -52,7 +52,7 @@
     const count = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
     for (let dayNumber = 1; dayNumber <= count; dayNumber++) {
       const key = `${month}-${String(dayNumber).padStart(2, '0')}`;
-      const status = data.days[key]?.status || 'available';
+      const status = options.dateSelectionOnly ? 'available' : (data.days[key]?.status || 'available');
       const outside = key < data.seasonStart || key > data.seasonEnd || (minimumDate && key < minimumDate);
       const state = outside ? pastLabel : labels[status];
       const selectable = Boolean(onSelect) && !outside && status !== 'unavailable' && status !== 'booked';

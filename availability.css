@@ -106,3 +106,15 @@ body:has(dialog[open]){overflow:hidden}
 
 .availability-day.booked{background:#f7e4e4;border-color:#b85b5b;color:#762f2f;cursor:default}
 .availability-key.booked{background:#e9b1b1}
+
+/* The Japan enquiry calendar shows dates, independent of Ash's booking status. */
+.japan-page #availability .availability-day.available {
+  background: #fff;
+  border-color: #c5d9e3;
+  color: #17344a;
+}
+.japan-page #availability .availability-day.selected {
+  background: #0d5b87;
+  border-color: #0d5b87;
+  color: #fff;
+}

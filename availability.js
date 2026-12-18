@@ -29,22 +29,20 @@
   }
   nextStep.addEventListener('click', () => {
     const keys = [...selected].sort();
-    if (!keys.length) return;
-    form.elements.dates.value = keys.map(label).join('; ');
-    const pending = keys.filter(key => data.days[key]?.status === 'pending');
-    const note = pending.length ? 'Backup request: ' + pending.map(label).join('; ') : '';
-    form.dataset.availabilityContext = note;
-    document.getElementById('availability-selection').textContent = note;
+    if (!keys.length && data) return;
+    if (keys.length) form.elements.dates.value = keys.map(label).join('; ');
+    form.dataset.availabilityContext = '';
+    document.getElementById('availability-selection').textContent = '';
     root.close();
     document.getElementById('japan-enquiry-modal').showModal();
-    form.elements.name.focus();
+    (keys.length ? form.elements.name : form.elements.dates).focus();
   });
   form.elements.dates.addEventListener('input', () => {
     form.dataset.availabilityContext = '';
     document.getElementById('availability-selection').textContent = '';
   });
   function draw() {
-    calendar.renderMonth({data, month, grid, monthLabel, previous, next, labels:{available:'Enquire',pending:'On Hold',booked:'Booked',unavailable:'Unavailable'}, selected, minimumDate:today, pastLabel:'Past / closed', onSelect:(key, button) => {
+    calendar.renderMonth({data, month, grid, monthLabel, previous, next, labels:{available:'Choose'}, dateSelectionOnly:true, selected, minimumDate:today, pastLabel:'Past / closed', onSelect:(key, button) => {
       if (selected.has(key)) selected.delete(key); else selected.add(key);
       button.setAttribute('aria-pressed', String(selected.has(key)));
       button.classList.toggle('selected', selected.has(key));
@@ -61,11 +59,12 @@
       data=value;
       month = today < data.seasonStart ? data.seasonStart.slice(0,7) : today > data.seasonEnd ? data.seasonEnd.slice(0,7) : today.slice(0,7);
       draw();
-      notice.textContent = `Japan time · Updated ${label(value.updatedAt)}`;
+      notice.textContent = 'Dates are in Japan local time.';
     }).catch(error => {
       console.error('Japan availability calendar load failed', error);
       grid.replaceChildren(); previous.disabled=true; next.disabled=true;
-      monthLabel.textContent='Please check with Ash';
-      notice.textContent='The calendar could not be loaded. Please enquire directly to check your dates.';
+      monthLabel.textContent='Choose dates in the enquiry form';
+      notice.textContent='The date picker could not be loaded. Continue to enter your preferred dates manually.';
+      nextStep.disabled=false;
     });
 })();
