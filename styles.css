@@ -1599,6 +1599,7 @@ select:focus-visible {
   display: block;
   width: 100px;
   aspect-ratio: 465 / 250;
+  mix-blend-mode: screen;
   position: relative;
   overflow: hidden;
 }
@@ -1608,6 +1609,7 @@ select:focus-visible {
   top: 0;
   left: -14.2%;
   width: 135.91%;
+  filter: grayscale(1) contrast(1.8);
   max-width: none;
   height: auto;
   display: block;

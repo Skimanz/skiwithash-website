@@ -105,7 +105,7 @@ document.querySelectorAll('[data-booking-enquiry]').forEach(form => {
       const isJapan = value === 'Japan';
       const isNZ = value === 'New Zealand';
       if (calendar) calendar.hidden = !isJapan && !isNZ;
-      if (calendarLabel) calendarLabel.textContent = isNZ ? 'Check New Zealand availability' : 'Choose Japan dates';
+      if (calendarLabel) calendarLabel.textContent = isNZ ? 'Check New Zealand availability' : 'Check Japan availability';
       product.innerHTML = isJapan ? japanOptions : isNZ ? nzOptions : generalOptions;
       if (dates) dates.placeholder = isNZ ? 'e.g. 14–18 July 2027' : isJapan ? 'e.g. 6–13 February 2027' : 'Tell me your preferred dates';
       if (staying) staying.placeholder = isNZ ? 'e.g. Queenstown' : isJapan ? 'e.g. Hirafu, Niseko Village, Kutchan' : 'Town or accommodation';
