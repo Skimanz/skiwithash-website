@@ -1599,6 +1599,7 @@ select:focus-visible {
   display: block;
   width: 100px;
   aspect-ratio: 465 / 250;
+  clip-path: inset(0 2px 0 0);
   mix-blend-mode: screen;
   position: relative;
   overflow: hidden;
