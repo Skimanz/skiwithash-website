@@ -37,7 +37,7 @@ def review_section(destination):
   <figcaption><strong>{name}</strong>Google review{('<br>' + link) if link else ''}</figcaption>
 </figure>""")
     return f"""<section class="guest-reviews" aria-labelledby="guest-reviews-heading">
-  <h2 id="guest-reviews-heading">What our guests <em>say.</em></h2>
+  <h2 id="guest-reviews-heading">Guest <em>Reviews</em></h2>
   <div class="guest-review-grid">{''.join(cards)}</div>
   <a class="guest-reviews-all" href="https://www.google.com/maps?cid=13461053937669930272" target="_blank" rel="noopener">Read our Google reviews ↗</a>
 </section>"""
