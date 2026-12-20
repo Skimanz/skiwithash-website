@@ -1560,6 +1560,15 @@ select:focus-visible {
   background: transparent;
 }
 
+/* Keep the two adjacent Japan sections visually connected. */
+.japan-page .japan-why {
+  padding-bottom: 1.75rem;
+}
+
+.japan-page .japan-why + .guest-reviews {
+  padding-top: 1.5rem;
+}
+
 .guest-reviews h2 {
   margin: 0 0 1.5rem;
   font-size: clamp(2rem, 4vw, 3rem);
