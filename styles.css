@@ -1548,38 +1548,77 @@ select:focus-visible {
   background-size: 24px;
 }
 
-.home-guest-review {
-  max-width: 38rem;
-  margin: 1.5rem 0 0;
-  padding: .15rem 0 .15rem 1rem;
-  border-inline-start: 2px solid var(--gold);
-  color: #fff;
+/* Shared guest testimonials on the home and destination pages. */
+.guest-reviews {
+  padding: 4rem 8vw;
+  background: #f3f7fa;
+  color: #0d527d;
 }
 
-.home-guest-review blockquote {
-  font: 500 1.25rem/1.35 "Cormorant Garamond", Georgia, serif;
+.jp-products .guest-reviews {
+  padding: 3rem 0;
+  background: transparent;
 }
 
-.home-guest-review figcaption {
+.guest-reviews h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.guest-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.guest-review-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid #acd1e5;
   display: flex;
-  flex-wrap: wrap;
-  gap: .35rem .85rem;
-  align-items: baseline;
-  margin-top: .6rem;
-  font-size: .8rem;
+  flex-direction: column;
+  gap: .8rem;
 }
 
-.home-google-review {
-  color: #fff;
-  font-size: .85rem;
-  line-height: 1.5;
+.guest-review-stars {
+  color: #a65d00;
+  font-size: 1.15rem;
+  letter-spacing: .14em;
+}
+
+.guest-review-card blockquote {
+  margin: 0 0 .35rem;
+  color: #17344a;
+  font: 500 clamp(1.3rem, 2.1vw, 1.75rem)/1.35 var(--display);
+}
+
+.guest-review-card figcaption {
+  margin-top: auto;
+  color: #526777;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.guest-review-card figcaption strong {
+  display: block;
+  color: #0d527d;
+}
+
+.guest-reviews a {
+  color: #0d527d;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
-.home-google-review:hover,
-.home-google-review:focus-visible {
-  color: var(--gold);
+.guest-review-link {
+  display: inline-block;
+  margin-top: .3rem;
+}
+
+.guest-reviews-all {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: .85rem;
 }
 
 .japan-saga-partner {
